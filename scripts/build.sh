@@ -3,7 +3,7 @@
 set -Eeuo pipefail
 
 ARCH="${1:-}"
-VERSION="0.5.1"
+VERSION="0.5.2"
 if [[ "${ARCH}" != "amd64" && "${ARCH}" != "i386" ]]; then
   echo "Usage: sudo $0 {amd64|i386}"; exit 2
 fi
@@ -66,7 +66,8 @@ lb config \
   --iso-volume "MINIWIN7_${ARCH}" \
   --iso-publisher "DMM_Studio Pro; Martyniv D.; Lviv, Ukraine; 2026" \
   --iso-preparer "DMM_Studio Pro" \
-  --bootappend-live "boot=live components quiet splash username=miniwin hostname=miniwin7 locales=uk_UA.UTF-8 keyboard-layouts=us,ua keyboard-options=grp:alt_shift_toggle timezone=Europe/Kyiv"
+  --bootappend-live "boot=live components username=miniwin hostname=miniwin7 locales=uk_UA.UTF-8 keyboard-layouts=us,ua keyboard-options=grp:alt_shift_toggle timezone=Europe/Kyiv" \
+  --bootappend-live-failsafe "boot=live components username=miniwin hostname=miniwin7 locales=uk_UA.UTF-8 keyboard-layouts=us,ua timezone=Europe/Kyiv nomodeset noapic noapm nodma nomce nolapic nosmp nosplash vga=normal"
 
 lb build
 
