@@ -1,0 +1,3 @@
+#!/usr/bin/env bash
+# Запуск інсталятора Calamares із правами адміністратора.
+exec sudo -E calamares "$@"

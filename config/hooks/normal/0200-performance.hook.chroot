@@ -1,0 +1,13 @@
+#!/bin/sh
+set -e
+# /tmp у пам'яті
+if [ -f /usr/share/systemd/tmp.mount ]; then
+    cp /usr/share/systemd/tmp.mount /etc/systemd/system/tmp.mount
+    systemctl enable tmp.mount || true
+fi
+# Вимкнути зайве
+for s in cups-browsed.service ModemManager.service; do
+    systemctl disable "$s" 2>/dev/null || true
+done
+# Скорочений GRUB-таймаут для встановленої системи
+mkdir -p /etc/default/grub.d

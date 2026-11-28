@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Встановити MiniWin 7
+Name[en]=Install MiniWin 7
+Comment=Встановлення MiniWin 7 на жорсткий диск
+Exec=/usr/local/bin/miniwin-install
+Icon=system-software-install
+Terminal=false
+Categories=System;

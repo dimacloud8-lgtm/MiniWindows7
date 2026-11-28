@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Телефон Android
+Comment=Файли, дзеркало екрана, APK, USB-модем
+Exec=/usr/local/bin/miniwin-phone
+Icon=phone
+Terminal=false
+Categories=Utility;System;

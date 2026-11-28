@@ -1,0 +1,9 @@
+#!/usr/bin/env bash
+# Початковий вибір у Live-сесії: встановити MiniWin 7 чи спробувати без встановлення.
+set -Eeuo pipefail
+[[ -d /run/live/medium ]] || exit 0   # лише у Live-режимі
+if zenity --question --width=460 --title="MiniWin 7" \
+  --text="Ласкаво просимо до MiniWin 7!\n\nВстановити систему на жорсткий диск чи спробувати без встановлення?" \
+  --ok-label="Встановити MiniWin 7" --cancel-label="Спробувати без встановлення"; then
+  exec /usr/local/bin/miniwin-install
+fi

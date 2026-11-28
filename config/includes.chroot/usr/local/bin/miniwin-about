@@ -1,0 +1,14 @@
+#!/usr/bin/env bash
+# Вікно «Про систему».
+set -Eeuo pipefail
+ver="$(grep -m1 '^VERSION=' /etc/miniwin-release | cut -d'"' -f2)"
+arch="$(cat /etc/miniwin-arch 2>/dev/null || dpkg --print-architecture)"
+zenity --info --width=460 --title="Про MiniWin 7" --no-markup --text="MiniWin 7  v${ver} (${arch})
+
+Автор: Мартинів Д.
+Студія: DMM_Studio Pro
+Україна, Львів, 2026
+
+Основа: Debian 12 + XFCE + Wine
+Сумісність із Windows-програмами через Wine.
+© 2026 DMM_Studio Pro. Компоненти сторонніх розробників — під власними ліцензіями."

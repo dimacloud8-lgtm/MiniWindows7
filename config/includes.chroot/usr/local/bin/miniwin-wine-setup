@@ -1,0 +1,45 @@
+#!/usr/bin/env bash
+# Майстер сумісності з Windows-програмами (Wine + winetricks). MiniWin 7 © DMM_Studio Pro.
+set -Eeuo pipefail
+
+TITLE="Сумісність з Windows"
+PREFIX="${WINEPREFIX:-${HOME}/.wine}"
+export WINEPREFIX="${PREFIX}" WINEDEBUG=-all
+ARCH_FILE=/etc/miniwin-arch
+[[ -r "${ARCH_FILE}" && "$(cat "${ARCH_FILE}")" == "i386" ]] && export WINEARCH=win32
+
+die() { zenity --error --title="${TITLE}" --text="$1" 2>/dev/null || echo "$1" >&2; exit 1; }
+command -v wine >/dev/null || die "Wine не встановлено."
+command -v winetricks >/dev/null || die "winetricks не встановлено."
+
+online() { curl -fsI --max-time 8 https://www.microsoft.com >/dev/null 2>&1; }
+
+init_prefix() {
+  ( echo "# Ініціалізація Windows-середовища…"; wineboot -u >/dev/null 2>&1; echo 100 ) \
+    | zenity --progress --pulsate --auto-close --no-cancel --title="${TITLE}" || true
+}
+
+[[ -d "${PREFIX}/drive_c" ]] || init_prefix
+
+CHOICES="$(zenity --list --checklist --width=560 --height=460 --title="${TITLE}" \
+  --text="Оберіть компоненти (потрібен інтернет):" \
+  --column="" --column="Ключ" --column="Компонент" --hide-column=2 --print-column=2 --separator=" " \
+  TRUE  corefonts  "Шрифти Microsoft (Arial, Times, Courier…)" \
+  TRUE  vcrun2022  "Visual C++ Runtime 2015–2022" \
+  TRUE  d3dx9      "DirectX 9 (D3DX9)" \
+  FALSE d3dcompiler_47 "D3D Compiler 47" \
+  FALSE dxvk       "DXVK (DirectX 9/10/11 через Vulkan — швидкість в іграх)" \
+  FALSE vkd3d      "VKD3D (DirectX 12 через Vulkan)" \
+  FALSE dotnet48   ".NET Framework 4.8 (довго)" \
+  FALSE mono       "Wine Mono (.NET-замінник, легкий)" \
+  FALSE gdiplus    "GDI+" \
+  FALSE msxml6     "MSXML 6" \
+  FALSE win7       "Режим сумісності: Windows 7" \
+  FALSE win10      "Режим сумісності: Windows 10" )" || exit 0
+
+[[ -n "${CHOICES}" ]] || exit 0
+online || die "Немає з'єднання з інтернетом."
+
+# shellcheck disable=SC2086
+winetricks -q ${CHOICES} 2>&1 | zenity --text-info --width=700 --height=420 --title="${TITLE}" || true
+zenity --info --title="${TITLE}" --text="Готово. Запускайте .exe/.msi подвійним кліком." 2>/dev/null || true

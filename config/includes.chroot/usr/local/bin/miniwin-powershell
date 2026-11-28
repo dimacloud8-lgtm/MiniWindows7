@@ -1,0 +1,9 @@
+#!/usr/bin/env bash
+# PowerShell: нативний PowerShell 7 (pwsh); якщо не встановлений — пропонує встановити.
+set -Eeuo pipefail
+if command -v pwsh >/dev/null; then exec xfce4-terminal --title="PowerShell" -x pwsh "$@"; fi
+if [[ "$(uname -m)" != "x86_64" ]]; then
+  zenity --info --text="PowerShell 7 офіційно не підтримує 32-бітні системи.\nВикористовуйте «Командний рядок (cmd)» або bash." ; exit 0
+fi
+zenity --question --width=420 --text="PowerShell ще не встановлено.\nЗавантажити та встановити PowerShell 7 з GitHub (потрібен інтернет)?" || exit 0
+exec pkexec /usr/local/bin/miniwin-install-powershell

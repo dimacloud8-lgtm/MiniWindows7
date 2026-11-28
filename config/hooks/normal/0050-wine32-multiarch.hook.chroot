@@ -1,0 +1,11 @@
+#!/bin/sh
+# amd64: 32-бітний Wine (WoW) для запуску 32-бітних Windows-програм.
+set -e
+dpkg --add-architecture i386
+apt-get update
+DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends \
+    wine32:i386 libgl1:i386 libgl1-mesa-dri:i386 libvulkan1:i386 \
+    mesa-vulkan-drivers:i386 libpulse0:i386 libasound2-plugins:i386 \
+    libgnutls30:i386 libfreetype6:i386 libsdl2-2.0-0:i386 || {
+    echo "WARNING: не всі 32-бітні бібліотеки встановлено" >&2; apt-get install -y --no-install-recommends wine32:i386; }
+apt-get clean

@@ -1,0 +1,9 @@
+#!/bin/sh
+# Broadcom BCM43xx (напр. BCM43142 у Lenovo G580): пропрієтарний драйвер wl через DKMS.
+# Помилка збірки DKMS не повинна ламати складання ISO.
+if [ -d /usr/src ] && ls /lib/modules >/dev/null 2>&1; then
+    DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends broadcom-sta-dkms \
+        || echo "WARNING: broadcom-sta-dkms не встановлено (використовуйте b43/brcmsmac)" >&2
+fi
+apt-get clean
+exit 0

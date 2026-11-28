@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Максимальна швидкодія
+Comment=Перемкнути CPU у режим performance і вимкнути ефекти
+Exec=pkexec /usr/local/bin/miniwin-perf max
+Icon=utilities-system-monitor
+Terminal=false
+Categories=System;Settings;

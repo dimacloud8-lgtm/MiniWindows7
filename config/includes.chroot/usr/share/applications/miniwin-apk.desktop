@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=Встановити APK на телефон
+Exec=/usr/local/bin/miniwin-run-apk %f
+Icon=phone
+NoDisplay=true
+MimeType=application/vnd.android.package-archive;

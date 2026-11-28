@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Про MiniWin 7
+Comment=Автор та версія
+Exec=/usr/local/bin/miniwin-about
+Icon=help-about
+Terminal=false
+Categories=System;

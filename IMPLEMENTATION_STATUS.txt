@@ -1,0 +1,15 @@
+MINIWIN 7 — STATUS v0.5.0  (Мартинів Д., DMM_Studio Pro, Львів, 2026)
+
+[✓] Debian 12 + XFCE + LightDM; два ISO (amd64, i386)
+[✓] Wine 32/64, winetricks, майстер сумісності, асоціації .exe/.msi
+[✓] Драйвери/прошивки, друк, Bluetooth, мікрокод
+[✓] Тюнінг швидкодії (zram, sysctl, I/O, earlyoom, preload, TLP, fast boot)
+[✓] Aero-тема MiniAero, панель, орб «Пуск», шпалери
+[✓] Calamares: повна конфігурація, брендинг, слайдшоу
+[✓] Автор у системі та метаданих
+[✓] CI-збірка (GitHub Actions)
+[ ] Фактичне складання ISO та тест у VM/на залізі
+[ ] Secure Boot, NVIDIA proprietary, оновлення/репозиторій
+
+v0.5.0: виправлено відсутні критичні пакети (user-setup тощо), повні конфіги Calamares, автотести QEMU (tests/, Test ISO).
+[ ] Повний GUI-прогін Calamares у QEMU (поки тестується еквівалентний ручний конвеєр)

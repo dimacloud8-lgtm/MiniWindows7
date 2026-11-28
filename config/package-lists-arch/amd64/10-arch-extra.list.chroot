@@ -1,0 +1,6 @@
+amd64-microcode
+intel-media-va-driver-non-free
+linux-headers-amd64
+shim-signed
+grub-efi-amd64-signed
+mokutil

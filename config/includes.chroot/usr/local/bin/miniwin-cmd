@@ -1,0 +1,6 @@
+#!/usr/bin/env bash
+# Командний рядок Windows (cmd.exe) через Wine.
+set -Eeuo pipefail
+export WINEDEBUG=-all
+[[ -r /etc/miniwin-arch && "$(cat /etc/miniwin-arch)" == "i386" ]] && export WINEARCH=win32
+exec wine cmd "$@"

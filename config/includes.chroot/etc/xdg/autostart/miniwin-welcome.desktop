@@ -1,0 +1,6 @@
+[Desktop Entry]
+Type=Application
+Name=MiniWin 7 Welcome
+Exec=/usr/local/bin/miniwin-welcome
+OnlyShowIn=XFCE;
+X-GNOME-Autostart-enabled=true

@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Командний рядок (cmd)
+Comment=Windows cmd.exe через Wine
+Exec=/usr/local/bin/miniwin-cmd
+Icon=utilities-terminal
+Terminal=false
+Categories=System;Utility;

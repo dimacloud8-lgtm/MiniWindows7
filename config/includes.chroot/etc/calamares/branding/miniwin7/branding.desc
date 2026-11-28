@@ -1,0 +1,33 @@
+---
+componentName: miniwin7
+welcomeStyleCalamares: true
+welcomeExpandingLogo: true
+windowExpanding: normal
+windowSize: 900px,560px
+windowPlacement: center
+sidebar: widget
+navigation: widget
+strings:
+    productName: "MiniWin 7"
+    shortProductName: "MiniWin 7"
+    version: "0.5.0"
+    shortVersion: "0.5"
+    versionedName: "MiniWin 7 0.5.0"
+    shortVersionedName: "MiniWin 7 0.5"
+    bootloaderEntryName: "MiniWin 7"
+    productUrl: "https://github.com/dmm-studio-pro/miniwin7"
+    supportUrl: "https://github.com/dmm-studio-pro/miniwin7/issues"
+    knownIssuesUrl: "https://github.com/dmm-studio-pro/miniwin7/issues"
+    releaseNotesUrl: "https://github.com/dmm-studio-pro/miniwin7/releases"
+    donateUrl: ""
+images:
+    productLogo: "logo.png"
+    productIcon: "icon.png"
+    productWelcome: "welcome.png"
+slideshow: "show.qml"
+slideshowAPI: 2
+style:
+    sidebarBackground: "#12345a"
+    sidebarText: "#ffffff"
+    sidebarTextSelect: "#0879bd"
+    sidebarTextHighlight: "#8ad4ff"

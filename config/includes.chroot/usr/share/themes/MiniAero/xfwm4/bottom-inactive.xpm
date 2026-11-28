@@ -1,0 +1,9 @@
+/* XPM */
+static char * img_xpm[] = {
+"1 4 1 2",
+"aa c #8292A4",
+"aa",
+"aa",
+"aa",
+"aa"
+};

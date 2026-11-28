@@ -1,0 +1,25 @@
+#!/usr/bin/env bash
+# Центр підключення Android-телефона (Xiaomi Redmi Note 11S/10S та ін.): файли, дзеркало, APK.
+set -Eeuo pipefail
+T="Телефон Android"
+export ANDROID_ADB_SERVER_ADDRESS=127.0.0.1
+dev_state() { adb get-state 2>/dev/null || true; }
+
+while true; do
+  act="$(zenity --list --title="${T}" --width=520 --height=380 --column=id --column="Дія" --hide-column=1 --print-column=1 \
+    files   "Файли телефона (MTP)" \
+    mirror  "Дзеркало екрана та керування (scrcpy, потрібне USB-налагодження)" \
+    apk     "Встановити APK на телефон" \
+    shell   "Статус підключення (adb devices)" \
+    tether  "Як увімкнути USB-модем (інтернет з телефона)" \
+    exit    "Закрити")" || exit 0
+  case "${act}" in
+    files)  gio mount -li >/dev/null 2>&1 || true; thunar "mtp://" & ;;
+    mirror) [[ "$(dev_state)" == "device" ]] || zenity --warning --text="Телефон не авторизовано.\nУвімкніть: Налаштування → Про телефон → 7× «Версія MIUI» → Для розробників → Налагодження USB (+ «Встановлення через USB» на Xiaomi) і підтвердіть запит на телефоні." --width=420
+            scrcpy --stay-awake >/dev/null 2>&1 & ;;
+    apk)    f="$(zenity --file-selection --title="Оберіть APK" --file-filter='*.apk')" && adb install -r "${f}" 2>&1 | zenity --text-info --title="${T}" --width=520 --height=260 ;;
+    shell)  adb devices -l 2>&1 | zenity --text-info --title="${T}" --width=560 --height=240 ;;
+    tether) zenity --info --width=460 --text="На телефоні: Налаштування → Підключення та спільний доступ → USB-модем (USB tethering). Після вмикання з'явиться дротове з'єднання в MiniWin 7 автоматично." ;;
+    *) exit 0 ;;
+  esac
+done

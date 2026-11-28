@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=Windows-програма (Wine)
+Comment=Запуск програм Windows
+Exec=/usr/local/bin/miniwin-run-exe %f
+Icon=wine
+Terminal=false
+NoDisplay=true
+MimeType=application/x-ms-dos-executable;application/x-msdos-program;application/x-msi;application/x-ms-shortcut;application/x-bat;application/x-dosexec;application/vnd.microsoft.portable-executable;
+Categories=Wine;

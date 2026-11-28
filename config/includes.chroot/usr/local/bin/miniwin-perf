@@ -1,0 +1,13 @@
+#!/usr/bin/env bash
+# Перемикач режимів швидкодії: miniwin-perf {max|balanced|battery}
+set -Eeuo pipefail
+mode="${1:-}"
+set_gov() { for g in /sys/devices/system/cpu/cpu*/cpufreq/scaling_governor; do [[ -w "${g}" ]] && echo "$1" > "${g}"; done; }
+set_comp() { command -v xfconf-query >/dev/null && xfconf-query -c xfwm4 -p /general/use_compositing -s "$1" 2>/dev/null || true; }
+case "${mode}" in
+  max)      set_gov performance; set_comp false ;;
+  balanced) set_gov schedutil;   set_comp true ;;
+  battery)  set_gov powersave;   set_comp false ;;
+  *) echo "Usage: $0 {max|balanced|battery}"; exit 2 ;;
+esac
+echo "Режим: ${mode}"

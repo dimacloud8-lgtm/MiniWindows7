@@ -1,0 +1,46 @@
+name: Publish release from build run
+# Публікує готові ISO зі вже завершеної збірки БЕЗ повторного складання.
+on:
+  workflow_dispatch:
+    inputs:
+      run_id:
+        description: "ID запуску збірки (число з URL .../actions/runs/<ID>)"
+        required: true
+        default: "45976290280"
+      tag:
+        description: "Тег релізу"
+        required: true
+        default: "v0.4.0"
+
+permissions:
+  contents: write
+  actions: read
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: MiniWin7-*
+          merge-multiple: true
+          path: dist
+          run-id: ${{ inputs.run_id }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Split large files (GitHub limit 2 GiB per asset) and publish
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TAG: ${{ inputs.tag }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          cd dist
+          for f in *.iso; do
+            if [ "$(stat -c%s "$f")" -ge 2000000000 ]; then
+              split -b 1900M -d -a 2 "$f" "$f.part"
+              rm "$f"
+            fi
+          done
+          ls -la
+          NOTES="MiniWin 7. DMM_Studio Pro, Мартинів Д., Львів, Україна, 2026. Файли *.partNN склейте: Linux 'cat X.iso.part* > X.iso'; Windows 'copy /b X.iso.part00+X.iso.part01 X.iso'. Перевірка: sha256."
+          gh release view "$TAG" >/dev/null 2>&1 || gh release create "$TAG" --title "MiniWin 7 $TAG" --notes "$NOTES"
+          gh release upload "$TAG" ./* --clobber

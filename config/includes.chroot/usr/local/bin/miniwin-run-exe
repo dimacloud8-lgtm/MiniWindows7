@@ -1,0 +1,14 @@
+#!/usr/bin/env bash
+# Запуск .exe/.bat/.msi/.lnk через Wine (асоціація файлів).
+set -Eeuo pipefail
+f="${1:?Не вказано файл}"
+export WINEDEBUG=-all
+[[ -r /etc/miniwin-arch && "$(cat /etc/miniwin-arch)" == "i386" ]] && export WINEARCH=win32
+dir="$(dirname -- "${f}")"
+cd -- "${dir}"
+case "${f,,}" in
+  *.msi) exec wine msiexec /i "${f}" ;;
+  *.bat|*.cmd) exec wine cmd /c "${f}" ;;
+  *.lnk) exec wine start /unix "${f}" ;;
+  *) exec wine start /unix "${f}" ;;
+esac

@@ -1,0 +1,7 @@
+#!/usr/bin/env bash
+set -Eeuo pipefail
+f="${1:?APK не вказано}"
+if [[ "$(adb get-state 2>/dev/null || true)" != "device" ]]; then
+  zenity --error --text="Підключіть телефон з увімкненим USB-налагодженням." ; exit 1
+fi
+adb install -r "${f}" 2>&1 | zenity --text-info --title="Встановлення APK" --width=520 --height=240

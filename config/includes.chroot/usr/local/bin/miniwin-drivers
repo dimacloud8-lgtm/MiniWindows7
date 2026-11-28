@@ -1,0 +1,17 @@
+#!/usr/bin/env bash
+# Автовизначення обладнання та встановлення відсутніх прошивок/драйверів (потрібен інтернет).
+set -Eeuo pipefail
+T="Драйвери MiniWin 7"
+if [[ "${EUID}" -ne 0 ]]; then exec pkexec "$0" "$@"; fi
+export DEBIAN_FRONTEND=noninteractive
+{
+  echo "== Обладнання =="; lspci -nn 2>/dev/null | grep -Ei 'vga|3d|network|ethernet|audio' || true
+  lsusb 2>/dev/null | head -20 || true
+  echo; echo "== Оновлення прошивок =="
+  apt-get update -qq
+  if command -v isenkram-autoinstall-firmware >/dev/null; then isenkram-autoinstall-firmware || true; fi
+  grep -qi 'network.*broadcom' <(lspci -nn) && apt-get install -y broadcom-sta-dkms || true
+  echo; echo "== NVIDIA =="
+  if lspci | grep -qi nvidia; then command -v nvidia-detect >/dev/null && nvidia-detect || echo "nvidia-detect недоступний"; echo "Для встановлення: miniwin-nvidia-install"; else echo "NVIDIA не знайдено"; fi
+  echo; echo "Готово. Перезавантажте систему."
+} 2>&1 | zenity --text-info --width=700 --height=480 --title="${T}" || true

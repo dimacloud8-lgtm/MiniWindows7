@@ -1,0 +1,20 @@
+# MiniAero — xfwm4 theme. © 2026 Мартинів Д., DMM_Studio Pro, Львів, Україна
+active_text_color=#FFFFFF
+inactive_text_color=#E8EEF5
+active_text_shadow_color=#0A2A55
+inactive_text_shadow_color=#4A5A70
+active_text_shadow_offset=1
+inactive_text_shadow_offset=1
+title_vertical_offset_active=2
+title_vertical_offset_inactive=2
+button_offset=6
+button_spacing=2
+shadow_delta_height=2
+shadow_delta_width=0
+shadow_delta_x=0
+shadow_delta_y=-2
+shadow_opacity=55
+full_width_title=true
+title_shadow_active=frame
+title_shadow_inactive=frame
+show_app_icon=true

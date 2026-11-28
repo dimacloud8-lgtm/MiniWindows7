@@ -1,0 +1,14 @@
+#!/usr/bin/env bash
+# Встановлення PowerShell 7 (linux-x64) з офіційних релізів GitHub у /opt/microsoft/powershell.
+set -Eeuo pipefail
+[[ "${EUID}" -eq 0 ]] || exec pkexec "$0" "$@"
+tmp="$(mktemp -d)"; trap 'rm -rf "${tmp}"' EXIT
+url="$(curl -fsSL https://api.github.com/repos/PowerShell/PowerShell/releases/latest \
+  | grep -oE 'https://[^"]+powershell-[0-9.]+-linux-x64\.tar\.gz' | head -1)"
+[[ -n "${url}" ]] || { zenity --error --text="Не вдалося отримати посилання на PowerShell."; exit 1; }
+curl -fsSL "${url}" -o "${tmp}/ps.tgz"
+mkdir -p /opt/microsoft/powershell
+tar -xzf "${tmp}/ps.tgz" -C /opt/microsoft/powershell
+chmod +x /opt/microsoft/powershell/pwsh
+ln -sf /opt/microsoft/powershell/pwsh /usr/local/bin/pwsh
+zenity --info --text="PowerShell встановлено. Запустіть його знову з меню."

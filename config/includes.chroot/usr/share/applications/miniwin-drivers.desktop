@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Драйвери та обладнання
+Comment=Автовизначення та встановлення драйверів/прошивок
+Exec=/usr/local/bin/miniwin-drivers
+Icon=preferences-system-hardware
+Terminal=false
+Categories=System;Settings;

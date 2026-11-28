@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Сумісність з Windows
+Comment=Встановлення шрифтів, DirectX, .NET, VC++ для Windows-програм
+Exec=/usr/local/bin/miniwin-wine-setup
+Icon=wine
+Terminal=false
+Categories=System;Settings;

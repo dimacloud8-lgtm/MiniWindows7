@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Windows PowerShell
+Comment=PowerShell 7
+Exec=/usr/local/bin/miniwin-powershell
+Icon=utilities-terminal
+Terminal=false
+Categories=System;Utility;

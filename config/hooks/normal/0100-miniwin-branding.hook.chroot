@@ -1,0 +1,51 @@
+#!/bin/sh
+set -e
+
+systemctl enable NetworkManager.service  || true
+systemctl enable lightdm.service         || true
+systemctl enable bluetooth.service       || true
+systemctl enable cups.service            || true
+systemctl enable irqbalance.service      || true
+systemctl enable earlyoom.service        || true
+systemctl enable zramswap.service        || true
+systemctl enable preload.service         || true
+systemctl enable tlp.service             || true
+systemctl enable fstrim.timer            || true
+systemctl set-default graphical.target   || true
+
+# Прискорення завантаження
+systemctl mask NetworkManager-wait-online.service systemd-networkd-wait-online.service || true
+systemctl disable apt-daily.timer apt-daily-upgrade.timer || true
+
+# Ідентичність системи та авторство
+AUTHOR="Мартинів Д., DMM_Studio Pro, Україна, Львів, 2026"
+printf '%s\n' 'MiniWin 7 \n \l' > /etc/issue
+printf '%s\n' 'MiniWin 7' > /etc/issue.net
+printf '%s\n' "MiniWin 7 — © ${AUTHOR}" > /etc/motd
+printf '%s\n' 'miniwin7' > /etc/hostname
+cat > /etc/miniwin-release <<REL
+NAME="MiniWin 7"
+VERSION="0.5.0"
+AUTHOR="Мартинів Д."
+STUDIO="DMM_Studio Pro"
+COUNTRY="Україна"
+CITY="Львів"
+YEAR="2026"
+REL
+if [ -f /etc/os-release ]; then
+    sed -i -e 's/^PRETTY_NAME=.*/PRETTY_NAME="MiniWin 7 (Debian 12)"/' \
+           -e 's/^NAME=.*/NAME="MiniWin 7"/' /etc/os-release
+    printf '%s\n' 'VARIANT="MiniWin 7 by DMM_Studio Pro"' \
+        'MINIWIN_AUTHOR="Мартинів Д., DMM_Studio Pro, Львів, Україна, 2026"' >> /etc/os-release
+fi
+
+getent group sudo >/dev/null || groupadd sudo
+
+# Wine: бінарна реєстрація .exe/.msi
+update-binfmts --enable wine 2>/dev/null || true
+
+# Кеші іконок / шрифтів / mime
+gtk-update-icon-cache -f /usr/share/icons/Papirus 2>/dev/null || true
+update-desktop-database /usr/share/applications 2>/dev/null || true
+fc-cache -f 2>/dev/null || true
+chmod +x /usr/local/bin/miniwin-* 2>/dev/null || true

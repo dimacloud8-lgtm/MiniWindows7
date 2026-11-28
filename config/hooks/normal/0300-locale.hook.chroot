@@ -1,0 +1,7 @@
+#!/bin/sh
+set -e
+sed -i -e 's/^# *\(uk_UA.UTF-8 UTF-8\)/\1/' -e 's/^# *\(en_US.UTF-8 UTF-8\)/\1/' /etc/locale.gen
+locale-gen
+update-locale LANG=uk_UA.UTF-8 LANGUAGE=uk_UA:en_US
+echo 'Europe/Kyiv' > /etc/timezone
+ln -sf /usr/share/zoneinfo/Europe/Kyiv /etc/localtime

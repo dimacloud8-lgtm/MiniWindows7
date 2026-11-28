@@ -1,0 +1,4 @@
+linux-image-686-pae
+grub-pc-bin
+grub-efi-ia32-bin
+wine32
